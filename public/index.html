@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LFA — The UPSC Helper | AI UPSC Mains Preparation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-title">LFA</div>
+                    <div class="logo-subtitle">The UPSC Helper</div>
+                </div>
+            </div>
+
+            <button class="btn-new-question" id="btnNewQuestion">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                New Question
+            </button>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">QUESTION TOOLS</div>
+                <a href="#" class="nav-item active" data-view="analyzer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    Question Analyzer
+                </a>
+                <a href="#" class="nav-item" data-view="evaluate">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Evaluate My Answer
+                </a>
+
+                <div class="nav-section-label">STUDY TOOLS</div>
+                <a href="#" class="nav-item" data-view="pyq">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    PYQ Explorer
+                </a>
+                <a href="#" class="nav-item" data-view="concepts">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    GS Concepts
+                </a>
+                <a href="#" class="nav-item" data-view="thinkers">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Quotes & Thinkers
+                </a>
+
+                <div class="nav-section-label">MY SPACE</div>
+                <a href="#" class="nav-item" data-view="bookmarks">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    Bookmarks & History
+                </a>
+            </nav>
+
+            <div class="upgrade-card">
+                <div class="upgrade-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Upgrade to Pro
+                </div>
+                <div class="upgrade-desc">Unlock unlimited usage, advanced features & analytics.</div>
+                <button class="btn-upgrade">Upgrade Now</button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-workspace">
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="header-search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="globalSearchInput" placeholder="Ask LFA anything about UPSC... (Press Enter)" />
+                    <span class="search-shortcut">Ctrl K</span>
+                </div>
+
+                <div class="header-actions">
+                    <button class="header-icon-btn" id="btnHelp" title="Help & Documentation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </button>
+                    <button class="header-icon-btn badge-btn" id="btnNotifications" title="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-pill">
+                        <div class="avatar">A</div>
+                        <div class="user-info">
+                            <div class="user-name">Aspirant</div>
+                            <div class="user-plan">Basic Plan</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- WORKSPACE CONTENT CONTAINER -->
+            <div class="workspace-body" id="workspaceBody">
+                
+                <!-- TITLE ROW -->
+                <div class="workspace-header-row">
+                    <h1 class="page-title" id="pageTitle">Question Analyzer</h1>
+                    <div class="page-actions" id="topPageActions">
+                        <button class="action-btn secondary-btn" id="btnSaveQuestion">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                            Save
+                        </button>
+                        <button class="action-btn secondary-btn" id="btnExportPDF">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Export PDF
+                        </button>
+                        <button class="action-btn primary-btn" id="btnAskFollowup">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Ask Follow-up
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. VIEW: QUESTION ANALYZER -->
+                <div class="view-container active" id="view-analyzer">
+                    <!-- QUESTION INPUT BOX -->
+                    <div class="question-input-card" id="questionInputCard">
+                        <div class="input-header">
+                            <span class="input-label">Enter any UPSC Mains Question or Select an Evaluation Case:</span>
+                            <div class="test-question-pills" id="testQuestionPills"></div>
+                        </div>
+                        <div class="input-wrapper">
+                            <textarea id="questionInput" placeholder="Paste any UPSC GS or Essay question here (e.g. 'The process of self-discovery has now been technologically outsourced.')"></textarea>
+                            <div class="input-controls">
+                                <span class="input-hint">Press Enter or click Analyze to generate full UPSC roadmap & model answer</span>
+                                <button class="btn-analyze" id="btnAnalyze">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    Analyze Question
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ANALYSIS RESULTS -->
+                    <div class="analysis-results" id="analysisResults" style="display: none;">
+                        <div class="question-banner-card">
+                            <div class="banner-top">
+                                <span class="badge badge-green" id="badgePaperType">Essay Question</span>
+                                <div class="banner-buttons">
+                                    <button class="btn-text" id="btnEditQuestion">Edit Question</button>
+                                    <button class="btn-text" id="btnShareQuestion">Share</button>
+                                </div>
+                            </div>
+                            <h2 class="question-display-text" id="displayQuestionText">The process of self-discovery has now been technologically outsourced.</h2>
+                            <div class="banner-metadata-pills">
+                                <span class="meta-pill" id="pillMode">Essay</span>
+                                <span class="meta-pill" id="pillType">Philosophical</span>
+                                <span class="meta-pill pill-difficulty" id="pillDifficulty">High</span>
+                                <span class="meta-pill" id="pillWordLimit">~1000 Words</span>
+                                <span class="meta-pill pill-weightage" id="pillWeightageRating">Weightage: ★★★★★</span>
+                            </div>
+                        </div>
+
+                        <div class="tabs-nav" id="tabsNav">
+                            <button class="tab-btn active" data-tab="overview">Overview</button>
+                            <button class="tab-btn" data-tab="breakdown">Breakdown</button>
+                            <button class="tab-btn" data-tab="roadmap">Roadmap</button>
+                            <button class="tab-btn" data-tab="mindmap">Mind Map</button>
+                            <button class="tab-btn" data-tab="model-answer">Model Answer</button>
+                            <button class="tab-btn" data-tab="examples">Examples</button>
+                            <button class="tab-btn" data-tab="quality">Quality Check</button>
+                        </div>
+
+                        <div class="tab-content-container" id="tabContentContainer">
+                            <div class="tab-pane active" id="pane-overview">
+                                <div class="overview-grid">
+                                    <div class="grid-col left-col">
+                                        <div class="card dna-card">
+                                            <h3 class="card-title">Question DNA</h3>
+                                            <div class="dna-table" id="dnaTable"></div>
+                                        </div>
+                                        <div class="card demands-card">
+                                            <h3 class="card-title">Explicit Demands</h3>
+                                            <ol class="demands-list" id="explicitDemandsList"></ol>
+                                        </div>
+                                        <div class="card weightage-card">
+                                            <h3 class="card-title">Recommended Approach / Weightage</h3>
+                                            <div class="weightage-bars" id="weightageBars"></div>
+                                        </div>
+                                        <div class="card pain-points-card">
+                                            <h3 class="card-title">Pain Points / Traps</h3>
+                                            <ul class="pain-points-list" id="painPointsList"></ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid-col right-col">
+                                        <div class="card roadmap-mindmap-combined-card">
+                                            <div class="combined-header">
+                                                <h3 class="card-title">Answer Roadmap</h3>
+                                                <div class="mindmap-header-title">Mind Map / Visual Overview</div>
+                                            </div>
+                                            <div class="combined-body">
+                                                <div class="roadmap-steps-preview" id="roadmapStepsPreview"></div>
+                                                <div class="mindmap-svg-container" id="mindmapSvgContainer">
+                                                    <svg id="mindmapSvg" width="100%" height="480"></svg>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card model-answer-preview-card">
+                                            <div class="model-header">
+                                                <h3 class="card-title">Model Answer (Preview)</h3>
+                                                <div class="model-meta">
+                                                    <span class="meta-tag green-tag" id="previewWordCount">~997 Words</span>
+                                                    <span class="meta-tag green-tag" id="previewReadTime">12 min read</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- ANSWER STYLE & LENGTH CONTROLS -->
+                                            <div class="answer-mode-selector" style="display: flex; gap: 6px; margin-bottom: 12px; background: #F1F5F9; padding: 4px; border-radius: 8px;">
+                                                <button class="mode-pill active" data-mode="standard" style="flex: 1; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; border: none; border-radius: 6px; cursor: pointer;">Standard (~1000w)</button>
+                                                <button class="mode-pill" data-mode="expand" style="flex: 1; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; border: none; border-radius: 6px; cursor: pointer;">Expand (+Words)</button>
+                                                <button class="mode-pill" data-mode="simple" style="flex: 1; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; border: none; border-radius: 6px; cursor: pointer;">Simple Words</button>
+                                                <button class="mode-pill" data-mode="bullet" style="flex: 1; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; border: none; border-radius: 6px; cursor: pointer;">Quick Bullets</button>
+                                            </div>
+
+                                            <div class="model-preview-prose" id="modelAnswerPreviewText"></div>
+                                            <div class="model-actions-row">
+                                                <button class="btn-purple-primary" id="btnViewFullAnswer">View Full Answer</button>
+                                                <button class="action-btn secondary-btn" id="btnCopyAnswer">Copy</button>
+                                                <button class="action-btn secondary-btn" id="btnSaveAnswer">Save</button>
+                                                <button class="action-btn secondary-btn" id="btnExportPDFAnswer">Export PDF</button>
+                                                <button class="action-btn secondary-btn" id="btnImproveAnswer">Improve Answer</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bottom-row-container">
+                                        <div class="card writing-tips-card">
+                                            <h3 class="card-title title-tips">Writing Tips</h3>
+                                            <ul class="check-list" id="writingTipsList"></ul>
+                                        </div>
+                                        <div class="card thinkers-card">
+                                            <h3 class="card-title title-thinkers">Key Thinkers / Concepts</h3>
+                                            <ul class="bullet-list orange-bullets" id="thinkersList"></ul>
+                                        </div>
+                                        <div class="card examples-card">
+                                            <h3 class="card-title title-examples">Useful Examples</h3>
+                                            <ul class="bullet-list cyan-bullets" id="usefulExamplesList"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="pane-breakdown">
+                                <div class="card">
+                                    <h3 class="card-title">Detailed Question Interpretation & Demand Breakdown</h3>
+                                    <div class="breakdown-content" id="breakdownContent"></div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="pane-roadmap">
+                                <div class="card">
+                                    <h3 class="card-title">Full Step-by-Step Answer Architecture Roadmap</h3>
+                                    <div class="roadmap-full-list" id="roadmapFullList"></div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="pane-mindmap">
+                                <div class="card">
+                                    <h3 class="card-title">Interactive Visual Specification & Diagram Engine</h3>
+                                    <div class="mindmap-full-view">
+                                        <svg id="mindmapFullSvg" width="100%" height="600"></svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="pane-model-answer">
+                                <div class="card">
+                                    <div class="model-header">
+                                        <h3 class="card-title">Full UPSC Model Answer</h3>
+                                        <button class="action-btn primary-btn" id="btnTabAnswerCopy">Copy Full Text</button>
+                                    </div>
+                                    <div class="full-model-prose" id="tabModelAnswerText"></div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="pane-examples">
+                                <div class="card">
+                                    <h3 class="card-title">Value Additions: Thinkers, Quotes & Empirical Case Studies</h3>
+                                    <div id="tabExamplesContent"></div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="pane-quality">
+                                <div class="card">
+                                    <h3 class="card-title">Answer Quality Scorecard & UPSC Mains Audit</h3>
+                                    <div id="tabQualityContent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. VIEW: EVALUATE MY ANSWER TOOL -->
+                <div class="view-container" id="view-evaluate">
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h3 class="card-title">Evaluate Candidate Written Answer</h3>
+                        <p style="font-size: 0.88rem; color: #64748B; margin-bottom: 16px;">Paste the UPSC question and your written answer to receive detailed rubric scores, demand coverage evaluation, and suggestions.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <label style="font-size: 0.82rem; font-weight: 700; color: #334155;">UPSC Question:</label>
+                            <input type="text" id="evalQuestionInput" style="padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.88rem;" placeholder="e.g. 'The real is rational and the rational is real.'" />
+                            
+                            <label style="font-size: 0.82rem; font-weight: 700; color: #334155;">Your Written Answer:</label>
+                            <textarea id="evalAnswerInput" style="height: 160px; padding: 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.88rem;" placeholder="Paste your complete written answer prose here..."></textarea>
+
+                            <button class="action-btn primary-btn" id="btnRunEvaluate" style="width: 180px; margin-top: 8px;">Evaluate Answer</button>
+                        </div>
+                    </div>
+
+                    <div id="evalResultsCard" class="card" style="display: none;">
+                        <h3 class="card-title" style="color: #4F46E5;">Evaluation Feedback & Rubric Audit</h3>
+                        <div id="evalResultsBody"></div>
+                    </div>
+                </div>
+
+                <!-- 3. VIEW: PYQ EXPLORER -->
+                <div class="view-container" id="view-pyq">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h3 class="card-title" style="margin: 0;">Official UPSC Previous Year Questions (PYQ) Database</h3>
+                            <input type="text" id="pyqFilterInput" placeholder="Filter by keyword..." style="padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.85rem; width: 240px;" />
+                        </div>
+                        <div id="pyqTableContainer"></div>
+                    </div>
+                </div>
+
+                <!-- 4. VIEW: GS CONCEPTS -->
+                <div class="view-container" id="view-concepts">
+                    <div class="card">
+                        <h3 class="card-title">GS Core Concepts Library</h3>
+                        <div id="conceptsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;"></div>
+                    </div>
+                </div>
+
+                <!-- 5. VIEW: QUOTES & THINKERS -->
+                <div class="view-container" id="view-thinkers">
+                    <div class="card">
+                        <h3 class="card-title">Philosophers, Thinkers & Quotes Repository</h3>
+                        <div id="thinkersGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;"></div>
+                    </div>
+                </div>
+
+                <!-- 6. VIEW: BOOKMARKS & HISTORY -->
+                <div class="view-container" id="view-bookmarks">
+                    <div class="card">
+                        <h3 class="card-title">My Bookmarks & Saved Answers</h3>
+                        <div id="bookmarksList"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="fullAnswerModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Complete UPSC Model Answer</h2>
+                <button class="close-modal" id="btnCloseModal">&times;</button>
+            </div>
+            <div class="modal-body" id="fullAnswerModalBody"></div>
+            <div class="modal-footer">
+                <button class="action-btn secondary-btn" id="btnModalCopy">Copy Answer</button>
+                <button class="action-btn primary-btn" id="btnModalClose">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="followupModal">
+        <div class="modal-card" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Ask LFA AI Follow-up / Revise Answer</h2>
+                <button class="close-modal" id="btnCloseFollowupModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.88rem; color: #475569; margin-bottom: 12px;">Ask a follow-up question or specify a revision instruction (e.g. "expand answer", "simplify words", "add more case studies"):</p>
+                <textarea id="followupInput" style="width: 100%; height: 90px; padding: 10px; border: 1px solid #CBD5E1; border-radius: 8px;" placeholder="e.g. 'Explain in simple words' or 'Expand to 1200 words'"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn secondary-btn" id="btnCancelFollowup">Cancel</button>
+                <button class="action-btn primary-btn" id="btnSubmitFollowup">Submit Improvement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INLINE QUESTION EDITOR MODAL -->
+    <div class="modal-overlay" id="editQuestionModal">
+        <div class="modal-card" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Edit Question Text</h2>
+                <button class="close-modal" id="btnCloseEditModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="editQuestionInput" style="width: 100%; height: 90px; padding: 10px; border: 1px solid #CBD5E1; border-radius: 8px;" placeholder="Edit question text..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn secondary-btn" id="btnCancelEdit">Cancel</button>
+                <button class="action-btn primary-btn" id="btnSubmitEdit">Re-Analyze Question</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
